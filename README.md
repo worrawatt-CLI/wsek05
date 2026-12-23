@@ -41,3 +41,4 @@ npm run start:dev
 ## ไฟล์ทดสอบ
 - `restaurants.http` และ `books.http`
 - Bruno Collection: `~\Documents\05-books-equipments-restaurants-orm-bruno`
+# wsek05
