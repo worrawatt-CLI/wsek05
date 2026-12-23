@@ -1,0 +1,57 @@
+@baseUrl = http://localhost:3000/v1
+
+### หน้าแรก (คาด 200, total = 13032, totalPages = 652)
+GET {{baseUrl}}/restaurants?page=1&limit=20
+
+### คัดกรองตามจังหวัด (คาด 200, total = 651)
+GET {{baseUrl}}/restaurants?province=เชียงใหม่&page=1&limit=20
+
+### คัดกรองตามประเภทอาหาร (คาด 200, total = 1970)
+GET {{baseUrl}}/restaurants?foodType=Seafood&page=1&limit=20
+
+### คัดกรองสองเงื่อนไขพร้อมกัน (คาด 200, total = 53)
+GET {{baseUrl}}/restaurants?province=ภูเก็ต&foodType=Seafood&page=1&limit=20
+
+### ค้นด้วยชื่อขึ้นต้น (คาด 200, total = 873)
+GET {{baseUrl}}/restaurants?q=ครัว&page=1&limit=20
+
+### เฉพาะร้านที่เคยได้รางวัล (คาด 200, total = 29)
+GET {{baseUrl}}/restaurants?michelinOnly=true&page=1&limit=20
+
+### ร้านหนึ่งแห่งพร้อมพื้นที่สามชั้น (คาด 200)
+GET {{baseUrl}}/restaurants/1
+
+### หน้าที่เกินจำนวนหน้าทั้งหมด (คาด 200, data ว่าง)
+GET {{baseUrl}}/restaurants?page=99999&limit=20
+
+### เกินจำนวนสูงสุดต่อหน้า (คาด 400)
+GET {{baseUrl}}/restaurants?page=1&limit=5000
+
+### จังหวัดที่ไม่มีอยู่ (คาด 200, data ว่าง)
+GET {{baseUrl}}/restaurants?province=ไม่มีจังหวัดนี้&page=1&limit=20
+
+### michelinOnly ที่ไม่ใช่ true หรือ false (คาด 400)
+GET {{baseUrl}}/restaurants?michelinOnly=yes&page=1&limit=20
+
+### รหัสร้านที่ไม่มีอยู่ (คาด 404)
+GET {{baseUrl}}/restaurants/999999
+
+### รหัสที่ไม่ใช่จำนวนเต็ม (คาด 400)
+GET {{baseUrl}}/restaurants/abc
+
+### ตอนที่ 3.2 เปรียบเทียบ searchRaw vs searchOrm (ภาษาอังกฤษแยกตัวพิมพ์ vs ไม่แยก)
+GET {{baseUrl}}/restaurants/search-raw?q=cafe
+###
+GET {{baseUrl}}/restaurants/search-orm?q=cafe
+
+### ตอนที่ 6.2 ร้านอาหารในภาค (คาด 200, ภาคเหนือ = 3261)
+GET {{baseUrl}}/regions/ภาคเหนือ/restaurants?page=1&limit=20
+
+### ตอนที่ 6.3 สรุปจำนวนร้านแยกตามจังหวัด (คาด 200, 77 จังหวัด)
+GET {{baseUrl}}/provinces/summary
+
+### ตอนที่ 6.4 ร้านที่เคยได้รางวัลมิชลินทั้งหมด (คาด 200, 29 ร้าน)
+GET {{baseUrl}}/restaurants/michelin
+
+### ตอนที่ 6.5 ร้านที่มี Instagram (คาด 200, total = 188)
+GET {{baseUrl}}/restaurants?hasInstagram=true&page=1&limit=20
